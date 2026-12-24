@@ -44,6 +44,12 @@ final class PageCache extends HookProvider
             return $html;
         }
 
+        // robots.txt and plugin JSON/XML only declare their type after the
+        // buffer has started, so shouldBuffer() cannot rule them out.
+        if (! $this->isHtmlContentType()) {
+            return $html;
+        }
+
         $html = (string) apply_filters('wpp.frontend.html', $html);
 
         $seconds = $this->started > 0 ? round(microtime(true) - $this->started, 3) : 0;
@@ -195,10 +201,11 @@ final class PageCache extends HookProvider
 
     private function isHtmlResponse(): bool
     {
-        if (is_feed() || is_embed()) {
-            return false;
-        }
+        return ! is_feed() && ! is_embed() && $this->isHtmlContentType();
+    }
 
+    private function isHtmlContentType(): bool
+    {
         foreach (headers_list() as $header) {
             if (stripos($header, 'content-type:') !== 0) {
                 continue;

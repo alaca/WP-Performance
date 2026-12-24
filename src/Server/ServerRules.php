@@ -68,6 +68,7 @@ final class ServerRules
 
         if (! empty($cache['gzip'])) {
             $lines[] = 'gzip on;';
+            $lines[] = 'gzip_vary on;';
             $lines[] = 'gzip_comp_level 5;';
             $lines[] = 'gzip_types text/css application/javascript text/javascript image/svg+xml application/json;';
             $lines[] = '';
@@ -121,7 +122,7 @@ final class ServerRules
             'set $wpp_cache "";',
             'if ($request_method = GET) { set $wpp_cache "C"; }',
             'if ($query_string != "") { set $wpp_cache ""; }',
-            'if ($http_cookie ~* "wordpress_logged_in_|wp-postpass_|comment_author_") { set $wpp_cache ""; }',
+            'if ($http_cookie ~* "wordpress_logged_in_|wp-postpass_|comment_author_|woocommerce_items_in_cart|woocommerce_cart_hash|wp_woocommerce_session_|edd_items_in_cart|edd_cart_token") { set $wpp_cache ""; }',
             'set $wpp_file "/wp-content/cache/wpp-cache/$host$request_uri/index.html";',
             'if (-f $document_root$wpp_file) { set $wpp_cache "${wpp_cache}F"; }',
             'if ($wpp_cache = "CF") { rewrite ^ $wpp_file last; }',
