@@ -4,6 +4,7 @@
 [FIX] robots.txt, JSON and XML responses are no longer modified
 [FIX] Nginx rules now skip the page cache for shoppers with items in their cart. If you use the Nginx rules, copy them into your server config again
 [FIX] Nginx rules now send the Vary header with compressed files
+Tested with WordPress 7.2.
 
 = 2.0.1 =
 Tested with WordPress 7.1.
