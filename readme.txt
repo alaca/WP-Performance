@@ -5,7 +5,7 @@ Tags: cache, performance, page speed, optimization, core web vitals
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -156,6 +156,11 @@ No. Redis is optional. If it is available, you can enable the object cache for a
 Use the [wordpress.org support forum](https://wordpress.org/support/plugin/wp-performance), or open an issue on [GitHub](https://github.com/alaca/WP-Performance).
 
 == Changelog ==
+
+= 2.0.2 =
+[FIX] robots.txt, JSON and XML responses are no longer modified
+[FIX] Nginx rules now skip the page cache for shoppers with items in their cart. If you use the Nginx rules, copy them into your server config again
+[FIX] Nginx rules now send the Vary header with compressed files
 
 = 2.0.1 =
 Tested with WordPress 7.1.
