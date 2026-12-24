@@ -10,7 +10,7 @@
         "format": "wp-scripts format"
     },
     "devDependencies": {
-        "@wordpress/scripts": "^37.1.0"
+        "@wordpress/scripts": "^37.3.0"
     },
     "dependencies": {
         "@wordpress/api-fetch": "^7.0.0",
